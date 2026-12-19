@@ -3,7 +3,7 @@ name: Deploy To Ubuntu
 on:
   pull_request:
     branches:
-      - master
+      - main
     types:
       - closed
 
@@ -14,7 +14,7 @@ jobs:
     runs-on: self-hosted
 
     steps:
-      - name: Checkout Master
+      - name: Checkout main
         uses: actions/checkout@v7
         with:
           ref: master
@@ -38,7 +38,7 @@ jobs:
 
       - name: Stop Old Application
         run: |
-          if [ -f /home/ubuntu/spring-demo/app.pid ]; then
+          if [ -f /home/kunwar_singh/spring-demo/app.pid ]; then
             PID=$(cat /home/ubuntu/spring-demo/app.pid)
 
             if kill -0 "$PID" 2>/dev/null; then
@@ -58,7 +58,7 @@ jobs:
         run: |
           cd /home/ubuntu/spring-demo
 
-          RUNNER_TRACKING_ID="" nohup java -jar app.jar > app.log 2>&1 &
+          RUNNER_TRACKING_ID="" nohup java -jar app.jar --server.port=8081 > app.log 2>&1 &
 
           echo $! > app.pid
 
